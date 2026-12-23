@@ -1,6 +1,6 @@
 # Obsidian Sway DE
 
-A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidian-i3-de)), delivering an **AMOLED black** and **neon purple** desktop setup built on **Sway**, **Waybar**, **Rofi**, and **gtklock**.
+A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidian-i3-de), delivering an **AMOLED black** and **neon purple** desktop setup built on **Sway**, **Waybar**, **Rofi**, and **gtklock**.
 
 ## Screenshots
 
