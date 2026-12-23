@@ -1,0 +1,16 @@
+window {
+    background-color: #050807;
+}
+#window-box {
+    background-color: #080D0B;
+    border: 2px solid #05D5FA;
+    border-radius: 4px;
+    padding: 26px 34px;
+    box-shadow: 0 0 24px rgba(5, 213, 250, 0.3);
+}
+#clock-label { font-family: "JetBrains Mono", sans-serif; font-size: 48px; font-weight: 800; color: #05D5FA; }
+#date-label { font-family: "JetBrains Mono", sans-serif; font-size: 13px; color: #72EFDD; margin-bottom: 14px; }
+#input-field { background-color: #030504; color: #80FFDB; border: 1px solid #05D5FA; border-radius: 2px; padding: 10px 14px; font-family: "JetBrains Mono", sans-serif; }
+button { background-color: #05D5FA; color: #050807; border-radius: 2px; padding: 8px 16px; font-family: "JetBrains Mono", sans-serif; font-weight: 800; border: none; }
+button:hover { background-color: #80FFDB; }
+#error-label { color: #FF2A6D; font-weight: 700; }

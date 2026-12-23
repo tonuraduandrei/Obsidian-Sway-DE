@@ -1,0 +1,67 @@
+* {
+    bg:          #110d18ee;
+    bg-alt:      #1d1629;
+    fg:          #e2d9f3;
+    border-col:  #8a6bbf;
+    sel-bg:      #6a49a3;
+    sel-fg:      #ffffff;
+    font:        "monospace 10";
+    background-color: transparent;
+    text-color:  @fg;
+}
+
+window {
+    width: 720px;
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 0px;
+    padding: 12px;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border-col;
+    padding: 6px 10px;
+    margin: 0px 0px 10px 0px;
+}
+
+prompt {
+    text-color: @border-col;
+    margin: 0px 8px 0px 0px;
+}
+
+listview {
+    columns: 3;
+    lines: 2;
+    spacing: 10px;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    border: 1px;
+    border-color: transparent;
+}
+
+element selected {
+    background-color: @sel-bg;
+    text-color: @sel-fg;
+    border-color: @border-col;
+}
+
+element-icon {
+    size: 160px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    margin: 6px 0px 0px 0px;
+}
+
+

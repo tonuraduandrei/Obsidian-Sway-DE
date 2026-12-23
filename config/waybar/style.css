@@ -1,0 +1,102 @@
+* {
+    font-family: "JetBrains Mono", "Font Awesome 6 Free", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+#custom-settings,
+#workspaces,
+#mode,
+#custom-media,
+#clock,
+#custom-weather,
+#custom-recorder,
+#tray,
+#network,
+#pulseaudio,
+#custom-battery,
+#custom-help,
+#custom-power {
+    background-color: rgba(8, 5, 16, 0.86);
+    color: #E0AAFF;
+    border: 1px solid rgba(157, 78, 221, 0.45);
+    padding: 4px 10px;
+    margin: 0px 2px;
+    transition: all 0.2s ease;
+}
+
+#custom-settings:hover,
+#custom-media:hover,
+#clock:hover,
+#custom-weather:hover,
+#network:hover,
+#pulseaudio:hover,
+#custom-battery:hover,
+#custom-help:hover,
+#custom-power:hover {
+    background-color: rgba(24, 14, 48, 0.96);
+    border-color: #C77DFF;
+    color: #FFFFFF;
+}
+
+#custom-settings {
+    color: #C77DFF;
+    font-weight: 800;
+    padding: 4px 12px;
+}
+
+#workspaces {
+    padding: 2px 6px;
+}
+
+#workspaces button {
+    color: #8E7AA8;
+    padding: 2px 8px;
+    margin: 2px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+#workspaces button.focused {
+    background-color: #9D4EDD;
+    color: #080510;
+    font-weight: 800;
+}
+
+#workspaces button.urgent {
+    background-color: #FF2A6D;
+    color: #080510;
+}
+
+#custom-recorder.idle,
+#custom-weather.empty,
+#custom-battery.empty {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#custom-recorder.recording {
+    background-color: rgba(255, 42, 109, 0.25);
+    border-color: #FF2A6D;
+    color: #FF2A6D;
+}
+
+#custom-battery.warning {
+    color: #FFB703;
+    border-color: #FFB703;
+}
+
+#custom-battery.critical,
+#custom-power.reboot-required {
+    background-color: rgba(255, 42, 109, 0.25);
+    border-color: #FF2A6D;
+    color: #FF2A6D;
+}

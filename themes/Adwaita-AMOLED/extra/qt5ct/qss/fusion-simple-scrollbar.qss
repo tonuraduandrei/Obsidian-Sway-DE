@@ -1,0 +1,40 @@
+QScrollBar { background: transparent; }
+
+QScrollBar:vertical { max-width: 8px; }
+QScrollBar:horizontal { max-height: 8px; }
+
+QScrollBar::handle {
+  padding: 0;
+  margin: 1px;
+  border-radius: 3px;
+  border: 0;
+  background: rgba(128, 128, 128, 1);
+  min-height: 20px;
+  min-width: 20px;
+}
+QScrollBar::handle:hover { background: rgba(160, 160, 160, 1); }
+QScrollBar::handle:pressed { background: palette(highlight); }
+
+QScrollBar::add-line , QScrollBar::sub-line {
+  height: 0;
+  border: 0;
+}
+
+QScrollBar::up-arrow, QScrollBar::down-arrow {
+  border: 0;
+  width: 0;
+  height: 0;
+}
+
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+
+/* Fusion derives slider handles from the very dark button palette. Keep their
+ * native dimensions, but make the movable control visible on AMOLED surfaces. */
+QSlider::handle {
+  background: rgba(128, 128, 128, 1);
+  border: 0;
+  border-radius: 3px;
+}
+QSlider::handle:enabled:hover { background: rgba(160, 160, 160, 1); }
+QSlider::handle:enabled:pressed, QSlider::handle:enabled:focus { background: palette(highlight); }
+QSlider::handle:disabled { background: palette(text); }

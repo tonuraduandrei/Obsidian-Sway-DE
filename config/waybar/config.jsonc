@@ -1,0 +1,107 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "modules-left": [
+        "custom/settings",
+        "sway/workspaces",
+        "sway/mode",
+        "custom/media"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/weather"
+    ],
+    "modules-right": [
+        "custom/recorder",
+        "tray",
+        "network",
+        "pulseaudio",
+        "custom/battery",
+        "custom/help",
+        "custom/power"
+    ],
+    "custom/settings": {
+        "format": "\u25c8 \u2699",
+        "tooltip-format": "Left-click: Control Center | Right-click: Welcome Hub",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "bash -c 'python3 $HOME/.config/welcome/welcome.py'"
+    },
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+    "custom/media": {
+        "exec": "playerctl metadata --format '{{ status }} {{ title }}' 2>/dev/null | sed 's/^Playing/\u25b6/; s/^Paused/\u23f8/' | cut -c1-34",
+        "interval": 2,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+    "clock": {
+        "format": "   {:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+    "custom/weather": {
+        "exec": "~/.config/waybar/scripts/weather.sh",
+        "return-type": "json",
+        "interval": 1800,
+        "on-click": "kitty --class floating-weather -e bash -c 'curl -s wttr.in; echo; read -n 1 -s -r -p \"Press any key to close...\"'"
+    },
+    "custom/recorder": {
+        "exec": "~/.config/waybar/scripts/rec-status.sh",
+        "return-type": "json",
+        "interval": 1,
+        "on-click": "pkill -SIGINT wf-recorder && notify-send 'Obsidian DE' 'Recording saved to ~/Videos'",
+        "on-click-right": "nemo ~/Videos"
+    },
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+    "network": {
+        "format-wifi": "\uf1eb {essid}",
+        "format-ethernet": "   Wired",
+        "format-disconnected": "\u26a0 Offline",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr} ({signalStrength}%)\nLeft-click: Wi-Fi Menu | Right-click: Bluetooth Menu",
+        "on-click": "bash -c '$HOME/.config/rofi/scripts/wifi.sh'",
+        "on-click-right": "bash -c '$HOME/.config/rofi/scripts/bluetooth.sh'"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\ud83d\udd07 Mute",
+        "format-icons": {
+            "default": [
+                "\ud83d\udd08",
+                "\ud83d\udd09",
+                "\ud83d\udd0a"
+            ]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "custom/battery": {
+        "exec": "~/.config/waybar/scripts/battery.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "~/.config/waybar/scripts/bat-limit.sh"
+    },
+    "custom/help": {
+        "format": "?",
+        "tooltip-format": "Live Keybindings Cheatsheet (Super + ?)",
+        "on-click": "~/.config/rofi/scripts/keybinds.py"
+    },
+    "custom/power": {
+        "exec": "~/.config/waybar/scripts/power-status.sh",
+        "return-type": "json",
+        "interval": 30,
+        "on-click": "~/.config/rofi/scripts/powermenu.sh"
+    }
+}

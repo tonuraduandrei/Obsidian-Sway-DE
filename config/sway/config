@@ -1,0 +1,227 @@
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK
+# ==============================================================================
+# Obsidian Sway DE - Core Compositor Config (SwayFX 0.6.2)
+# Palette: AMOLED Black (#080510) & Neon Purple (#9D4EDD / #C77DFF)
+# ==============================================================================
+
+set $mod Mod4
+set $term kitty
+set $menu rofi -show drun
+set $browser xdg-open https://
+
+# Palette Variables
+set $bg         #080510
+set $bg_alt     #120B24
+set $fg         #E0AAFF
+set $purple     #9D4EDD
+set $purple_hi  #C77DFF
+set $urgent     #FF2A6D
+
+# Font
+font pango:JetBrainsMono Nerd Font 10
+
+# ==============================================================================
+# SwayFX Visual Polish (Hyprland-Style Eye Candy)
+# ==============================================================================
+corner_radius 12
+smart_corner_radius on
+
+# Frosted Glass Blur
+blur enable
+blur_xray disable
+blur_passes 2
+blur_radius 5
+
+# Neon Purple Glow / Window Shadows
+shadows enable
+shadows_on_csd disable
+shadow_blur_radius 18
+shadow_color #9D4EDD66
+shadow_inactive_color #080510AA
+
+# Subtle Inactive Window Dimming
+default_dim_inactive 0.12
+dim_inactive_colors.unfocused #080510FF
+
+# Apply Blur & Shadows to Bars, Launchers & Popups (SwayFX 0.6.2)
+layer_effects "waybar" blur enable; shadows enable
+layer_effects "rofi" blur enable; shadows enable
+layer_effects "swaync-control-center" blur enable; shadows enable
+
+# ==============================================================================
+# Window Borders & Gaps
+# ==============================================================================
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 8
+gaps outer 4
+smart_gaps on
+smart_borders on
+
+# Window Colors         border      background  text    indicator   child_border
+client.focused          $purple_hi  $bg_alt     $fg     $purple     $purple_hi
+client.focused_inactive $bg_alt     $bg         #888888 $bg_alt     $bg_alt
+client.unfocused        $bg         $bg         #666666 $bg         $bg
+client.urgent           $urgent     $bg         $fg     $urgent     $urgent
+
+# Wallpaper (Solid AMOLED Black default; swaybg can override with images)
+output * bg #080510 solid_color
+
+# ==============================================================================
+# Input & Laptop Hardware (ASUS Vivobook Go 15 E1504TA)
+# ==============================================================================
+input "type:touchpad" {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+    accel_profile adaptive
+}
+
+# 1:1 Multi-finger Workspace Gestures
+bindgesture swipe:3:right workspace prev
+bindgesture swipe:3:left workspace next
+
+# ==============================================================================
+# Autostart Daemons
+# ==============================================================================
+exec_always systemctl --user restart swaync.service
+exec waybar
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+
+# ==============================================================================
+# Essential Keybindings (Matching Obsidian i3 DE)
+# ==============================================================================
+# Core Apps
+bindsym $mod+Return exec $term
+bindsym Ctrl+Alt+t exec $term
+bindsym $mod+r exec $menu
+bindsym $mod+e exec nemo
+bindsym Ctrl+Shift+Escape exec $term --class floating-btop -e btop
+
+# Notification Control Center Toggle
+bindsym $mod+n exec swaync-client -t -sw
+
+# Clipboard Manager (cliphist + rofi)
+bindsym $mod+v exec cliphist list | rofi -dmenu -p "Clipboard" | cliphist decode | wl-copy
+
+# Screenshots (grim + slurp)
+
+# Instant VA-API Screen Recording Toggle (Ctrl + Alt + Shift + R)
+
+# Lockscreen, Reload & Exit
+bindsym $mod+Ctrl+l exec ~/.config/sway/scripts/lock.sh
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+e exec ~/.config/rofi/scripts/powermenu.sh
+
+# Window Management
+bindsym $mod+q kill
+floating_modifier $mod normal
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+b split h
+bindsym $mod+g split v
+
+# Focus (Vim Keys & Arrows)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move Windows
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Workspaces (1-5 + Ctrl+F1..F4)
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym Ctrl+F1 workspace number 1
+bindsym Ctrl+F2 workspace number 2
+bindsym Ctrl+F3 workspace number 3
+bindsym Ctrl+F4 workspace number 4
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+# Laptop Function Keys (Volume, Mic, Brightness, Media)
+bindsym --locked XF86AudioRaiseVolume exec ~/.config/sway/scripts/volume.sh up
+bindsym --locked XF86AudioLowerVolume exec ~/.config/sway/scripts/volume.sh down
+bindsym --locked XF86AudioMute exec ~/.config/sway/scripts/volume.sh mute
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86MonBrightnessUp exec ~/.config/sway/scripts/brightness.sh up
+bindsym XF86MonBrightnessDown exec ~/.config/sway/scripts/brightness.sh down
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioNext exec playerctl next
+bindsym XF86AudioPrev exec playerctl previous
+
+# ==============================================================================
+# Floating Window Rules
+# ==============================================================================
+for_window [app_id="floating-btop"] floating enable, resize set 1000 680
+for_window [app_id="pavucontrol"] floating enable, resize set 800 550
+for_window [app_id="nwg-displays"] floating enable
+for_window [app_id="lxappearance"] floating enable
+
+# Include modular configs if added later
+include ~/.config/sway/config.d/*
+
+# ASUS Vivobook Fn-less Alt+F4 Support
+bindsym Mod1+XF86MonBrightnessUp kill
+bindsym Mod1+XF86KbdBrightnessUp kill
+bindsym Mod1+XF86AudioMute kill
+bindsym Mod1+F4 kill
+
+# Live Keybindings Cheatsheet & Visual Wallpaper Switcher
+bindsym $mod+w exec ~/.config/rofi/scripts/wallpaper.sh
+exec_always ~/.config/sway/scripts/restore-wallpaper.sh
+for_window [app_id="floating-maint"] floating enable, resize set 920 600
+for_window [app_id="floating-weather"] floating enable, resize set 1050 680
+
+# Floating Toggle & Grid Positioning (Alt + Space & Alt + Ctrl + Arrows)
+bindsym Mod1+space exec ~/.config/sway/scripts/float-grid.py
+bindsym Mod1+Ctrl+Left exec ~/.config/sway/scripts/snap-grid.py left
+bindsym Mod1+Ctrl+Right exec ~/.config/sway/scripts/snap-grid.py right
+bindsym Mod1+Ctrl+Up exec ~/.config/sway/scripts/snap-grid.py top
+bindsym Mod1+Ctrl+Down exec ~/.config/sway/scripts/snap-grid.py bottom
+bindsym Mod1+Ctrl+c exec ~/.config/sway/scripts/snap-grid.py center
+
+# Screenshots, Screen Recording & Keybindings Cheatsheet
+bindsym Print exec ~/.config/sway/scripts/screenshot.sh region
+bindsym Shift+Print exec ~/.config/sway/scripts/screenshot.sh full
+bindsym Ctrl+Alt+Shift+r exec ~/.config/sway/scripts/record.sh
+bindsym $mod+Shift+slash exec ~/.config/rofi/scripts/keybinds.py
+bindsym $mod+question exec ~/.config/rofi/scripts/keybinds.py
+
+# Pure nmcli & bluetoothctl Rofi Menus
+bindsym $mod+Shift+n exec ~/.config/rofi/scripts/wifi.sh
+bindsym $mod+Shift+b exec ~/.config/rofi/scripts/bluetooth.sh
+
+# Lockscreen Theme Explorer (Super + Alt + L)
+bindsym $mod+Mod1+l exec ~/.config/rofi/scripts/lock-theme.sh
+bindsym XF86Mail exec xdg-open mailto:
+bindsym XF86Favorites exec nemo
+bindsym Ctrl+Mod1+Print exec ~/.config/sway/scripts/screenshot.sh region
+
+# Auto-lock with custom gtklock after 10 minutes (600s) of inactivity
+exec_always pkill -x swayidle; swayidle -w \
+    resume 'swaymsg "output * power on"' \
+
+# Prevent auto-lock & screen power-off while any window is fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen

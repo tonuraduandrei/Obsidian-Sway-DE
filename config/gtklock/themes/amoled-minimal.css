@@ -1,0 +1,15 @@
+window {
+    background-color: #000000;
+}
+#window-box {
+    background-color: #000000;
+    border: 1px solid rgba(157, 78, 221, 0.35);
+    border-radius: 999px;
+    padding: 24px 48px;
+}
+#clock-label { font-family: "JetBrains Mono", sans-serif; font-size: 56px; font-weight: 300; color: #E0AAFF; }
+#date-label { font-family: "JetBrains Mono", sans-serif; font-size: 13px; color: #7B6894; margin-bottom: 12px; }
+#input-field { background-color: #080510; color: #E0AAFF; border: 1px solid #9D4EDD; border-radius: 999px; padding: 10px 18px; font-family: "JetBrains Mono", sans-serif; }
+button { background-color: transparent; color: #C77DFF; border: 1px solid #9D4EDD; border-radius: 999px; padding: 7px 16px; font-family: "JetBrains Mono", sans-serif; }
+button:hover { background-color: #9D4EDD; color: #000000; }
+#error-label { color: #FF2A6D; }

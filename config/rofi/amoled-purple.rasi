@@ -1,0 +1,73 @@
+* {
+    bg:          #000000E6;
+    bg-alt:      #120818FF;
+    fg:          #FFFFFF;
+    fg-dim:      #888888;
+    neon:        #FF00FF;
+    purple:      #BD93F9;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Terminus 11";
+}
+
+window {
+    width:            520px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @neon;
+    border-radius:    0px;
+    padding:          12px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  10px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     @purple;
+    padding:          8px;
+}
+
+prompt {
+    text-color: @neon;
+    padding:    0px 8px 0px 0px;
+}
+
+entry {
+    placeholder:       "Launch...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:      8;
+    columns:    1;
+    fixed-height: true;
+    scrollbar:  false;
+    spacing:    4px;
+}
+
+element {
+    padding: 6px 8px;
+    spacing: 10px;
+}
+
+element selected {
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     @neon;
+    text-color:       @neon;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}
