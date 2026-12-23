@@ -21,7 +21,7 @@ A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidi
 1. Check [DEPENDENCIES.md](DEPENDENCIES.md) for required Wayland packages.
 2. Clone and run the installer:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/tonuraduandrei/Obsidian-Sway-DE.git
    cd Obsidian-Sway-DE
    chmod +x install.sh
    ./install.sh
