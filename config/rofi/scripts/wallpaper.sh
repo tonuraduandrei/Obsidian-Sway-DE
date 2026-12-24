@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 WALL_DIR="$HOME/Pictures"
+DEFAULT_WALL="$HOME/.config/sway/obsidian-default.png"
 RESTORE_SCRIPT="$HOME/.config/sway/scripts/restore-wallpaper.sh"
 mkdir -p "$WALL_DIR" "$(dirname "$RESTORE_SCRIPT")"
 
-# Build Rofi entries with thumbnail icons + an AMOLED Solid Black option
 MENU_ITEMS="AMOLED Solid Black (#080510)\0icon\x1fpreferences-desktop-wallpaper\n"
+if [ -f "$DEFAULT_WALL" ]; then
+    MENU_ITEMS+="Obsidian Default\0icon\x1f${DEFAULT_WALL}\n"
+fi
 
 while IFS= read -r -d '' img; do
     rel="${img#$WALL_DIR/}"
@@ -27,12 +30,19 @@ swaymsg "output * bg #080510 solid_color"
 EOS
     notify-send "Obsidian Wallpaper" "Applied AMOLED Solid Black (#080510)"
 else
-    FULL_PATH="$WALL_DIR/$CHOICE"
-    swaybg -i "$FULL_PATH" -m fill &
+    if [[ "$CHOICE" == "Obsidian Default" ]]; then
+        FULL_PATH="$DEFAULT_WALL"
+    else
+        FULL_PATH="$WALL_DIR/$CHOICE"
+    fi
+    ESCAPED_PATH=$(printf '%q' "$FULL_PATH")
+    swaybg -i "$FULL_PATH" -m fill >/dev/null 2>&1 &
+    disown
     cat << EOS > "$RESTORE_SCRIPT"
 #!/usr/bin/env bash
 pkill -x swaybg 2>/dev/null || true
-swaybg -i "$FULL_PATH" -m fill &
+swaybg -i $ESCAPED_PATH -m fill >/dev/null 2>&1 &
+disown
 EOS
     notify-send "Obsidian Wallpaper" "Applied $CHOICE"
 fi

@@ -64,11 +64,11 @@ client.focused_inactive $bg_alt     $bg         #888888 $bg_alt     $bg_alt
 client.unfocused        $bg         $bg         #666666 $bg         $bg
 client.urgent           $urgent     $bg         $fg     $urgent     $urgent
 
-# Wallpaper (Solid AMOLED Black default; swaybg can override with images)
-output * bg #080510 solid_color
+# Default Wallpaper (overridden dynamically by restore-wallpaper.sh if set)
+output * bg ~/.config/sway/obsidian-default.png fill
 
 # ==============================================================================
-# Input & Laptop Hardware (ASUS Vivobook Go 15 E1504TA)
+# Input & Laptop Hardware
 # ==============================================================================
 input "type:touchpad" {
     tap enabled
@@ -84,14 +84,15 @@ bindgesture swipe:3:left workspace next
 # ==============================================================================
 # Autostart Daemons
 # ==============================================================================
-exec_always systemctl --user restart swaync.service
+exec_always sh -c 'pkill -x swaync 2>/dev/null || true; exec swaync'
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
-output * bg /home/radu/.config/sway/obsidian-default.png fill
+exec_always ~/.config/sway/scripts/restore-wallpaper.sh
+exec ~/.config/welcome/welcome.py
+
 bar {
     swaybar_command waybar
 }
-
 
 # ==============================================================================
 # Essential Keybindings (Matching Obsidian i3 DE)
@@ -178,6 +179,9 @@ for_window [app_id="floating-btop"] floating enable, resize set 1000 680
 for_window [app_id="pavucontrol"] floating enable, resize set 800 550
 for_window [app_id="nwg-displays"] floating enable
 for_window [app_id="lxappearance"] floating enable
+for_window [app_id="floating-maint"] floating enable, resize set 920 600
+for_window [app_id="floating-weather"] floating enable, resize set 1050 680
+for_window [app_id="gsimplecal"] floating enable, border pixel 1, move position 820 50
 
 # Include modular configs if added later
 include ~/.config/sway/config.d/*
@@ -190,9 +194,8 @@ bindsym Mod1+F4 kill
 
 # Live Keybindings Cheatsheet & Visual Wallpaper Switcher
 bindsym $mod+w exec ~/.config/rofi/scripts/wallpaper.sh
-exec_always ~/.config/sway/scripts/restore-wallpaper.sh
-for_window [app_id="floating-maint"] floating enable, resize set 920 600
-for_window [app_id="floating-weather"] floating enable, resize set 1050 680
+bindsym $mod+Shift+slash exec ~/.config/rofi/scripts/keybinds.py
+bindsym $mod+question exec ~/.config/rofi/scripts/keybinds.py
 
 # Floating Toggle & Grid Positioning (Alt + Space & Alt + Ctrl + Arrows)
 bindsym Mod1+space exec ~/.config/sway/scripts/float-grid.py
@@ -202,32 +205,29 @@ bindsym Mod1+Ctrl+Up exec ~/.config/sway/scripts/snap-grid.py top
 bindsym Mod1+Ctrl+Down exec ~/.config/sway/scripts/snap-grid.py bottom
 bindsym Mod1+Ctrl+c exec ~/.config/sway/scripts/snap-grid.py center
 
-# Screenshots, Screen Recording & Keybindings Cheatsheet
+# Screenshots & Screen Recording
 bindsym Print exec ~/.config/sway/scripts/screenshot.sh region
 bindsym Shift+Print exec ~/.config/sway/scripts/screenshot.sh full
 bindsym Shift+Alt+Print exec ~/.config/sway/scripts/screenshot.sh clip-region
 bindsym Ctrl+Alt+Shift+r exec ~/.config/sway/scripts/record.sh
-bindsym $mod+Shift+slash exec ~/.config/rofi/scripts/keybinds.py
-bindsym $mod+question exec ~/.config/rofi/scripts/keybinds.py
+bindsym Ctrl+Mod1+Print exec ~/.config/sway/scripts/screenshot.sh region
 
 # Pure nmcli & bluetoothctl Rofi Menus
 bindsym $mod+Shift+n exec ~/.config/rofi/scripts/wifi.sh
 bindsym $mod+Shift+b exec ~/.config/rofi/scripts/bluetooth.sh
 
-# Lockscreen Theme Explorer (Super + Alt + L)
+# Lockscreen Theme Explorer (Super + Alt + L) & Media Keys
 bindsym $mod+Mod1+l exec ~/.config/rofi/scripts/lock-theme.sh
 bindsym XF86Mail exec xdg-open mailto:
 bindsym XF86Favorites exec nemo
-bindsym Ctrl+Mod1+Print exec ~/.config/sway/scripts/screenshot.sh region
 
-# Auto-lock with custom gtklock after 10 minutes (600s) of inactivity
-exec_always "pkill -x swayidle; swayidle -w \
-    timeout 600 '/home/radu/.config/sway/scripts/lock.sh' \
-    timeout 900 'swaymsg \"output * power off\"' \
-    resume 'swaymsg \"output * power on\"' \
-    before-sleep '/home/radu/.config/sway/scripts/lock.sh'"
+# Auto-lock after 10 minutes (600s) of inactivity & DPMS off at 15m (900s)
+exec_always sh -c 'pkill -x swayidle 2>/dev/null || true; exec swayidle -w \
+    timeout 600 "$HOME/.config/sway/scripts/lock.sh" \
+    timeout 900 "swaymsg \"output * power off\"" \
+    resume "swaymsg \"output * power on\"" \
+    before-sleep "$HOME/.config/sway/scripts/lock.sh"'
 
 # Prevent auto-lock & screen power-off while any window is fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
 
-for_window [app_id="gsimplecal"] floating enable, border pixel 1, move position 820 50
