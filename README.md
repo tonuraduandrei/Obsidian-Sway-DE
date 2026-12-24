@@ -26,6 +26,7 @@ A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidi
 * **System Monitor (`Ctrl+Shift+Escape`):** Launches `btm` (bottom) if available, falling back automatically to `btop`.
 
 ## Installation
+> **Wayland Edition (SwayFX)** • Prefer X11? Check out my i3-wm desktop environment at **[tonuraduandrei/obsidian-i3-de](https://github.com/tonuraduandrei/obsidian-i3-de)**
 
 ### Standard Install
 ```bash
