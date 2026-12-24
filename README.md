@@ -16,6 +16,7 @@ A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidi
 * **Themed Lockscreen (`gtklock`):** Four switchable CSS themes (`amoled-minimal`, `cyber-crimson`, `neon-terminal`, `obsidian-glass`) with live visual previews.
 * **First-Boot Welcome Hub:** Python-based onboarding screen (`welcome.py`) and matching `swaync` notifications, `kitty` terminal, and `Adwaita-AMOLED` GTK theme.
   > **Note:** The Waybar weather module works out of the box via `wttr.in` (`curl`), or you can optionally install [`linecast`]([https://github.com](https://github.com/ashuttl/linecast)) via `pipx` (`pipx install linecast && linecast icons emoji`) for richer weather icons, tooltips, and an interactive forecast dashboard on click.
+* **System Monitor Shortcut (`Ctrl+Shift+Escape`):** Automatically launches `btm` (bottom) if installed, or seamlessly falls back to `btop` out of the box.
 
 ## Installation
 
