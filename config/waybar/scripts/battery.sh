@@ -11,16 +11,10 @@ CAP_STR=""
 
 if [ "$STATUS" = "Charging" ]; then
     ICON="⚡"
-elif [ "$CAP" -ge 85 ]; then
-    ICON=""
-elif [ "$CAP" -ge 60 ]; then
-    ICON=""
-elif [ "$CAP" -ge 35 ]; then
-    ICON=""
-elif [ "$CAP" -ge 15 ]; then
-    ICON=""
+elif [ "$CAP" -le 20 ]; then
+    ICON="🪫"
 else
-    ICON=""
+    ICON="🔋"
 fi
 
 CLASS="normal"
@@ -34,5 +28,6 @@ if [ -f "$BAT/power_now" ]; then
     POWER_NOW=" | Draw: $W"
 fi
 
-printf '{"text": "%s %s%%%s", "tooltip": "Battery: %s%% (%s)%s\\nLeft-click: Control Center\\nRight-click: Toggle 80%%/100%% Cap", "class": "%s"}\n' \
+printf '{"text": "%s %s%%%s", "tooltip": "Battery: %s%% (%s)%s\\nRight-click: Toggle 80%%/100%% Cap", "class": "%s"}\n' \
     "$ICON" "$CAP" "$CAP_STR" "$CAP" "$STATUS" "$POWER_NOW" "$CLASS"
+

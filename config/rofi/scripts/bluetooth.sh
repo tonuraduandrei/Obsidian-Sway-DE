@@ -11,15 +11,15 @@ fi
 
 POWERED=$(timeout 2 bluetoothctl show 2>/dev/null | awk '/Powered:/{print $2}')
 if [ "$POWERED" != "yes" ]; then
-    CHOICE=$(printf "  Enable Bluetooth" | rofi_menu "Bluetooth (Off)")
-    if [ "$CHOICE" = "  Enable Bluetooth" ]; then
+    CHOICE=$(printf "🦷  Enable Bluetooth" | rofi_menu "Bluetooth (Off)")
+    if [ "$CHOICE" = "🦷  Enable Bluetooth" ]; then
         rfkill unblock bluetooth 2>/dev/null
         bluetoothctl power on && notify-send "Obsidian Bluetooth" "Bluetooth powered on"
     fi
     exit 0
 fi
 
-MENU="    Disable Bluetooth\n  Scan for Devices (6s)\n  Forget / Unpair Device"
+MENU="❌  Disable Bluetooth\n🔄  Scan for Devices (6s)\n🗑️  Forget / Unpair Device"
 
 while read -r _ mac name; do
     [ -z "$mac" ] && continue
@@ -30,11 +30,11 @@ while read -r _ mac name; do
     BAT_STR=$([ -n "$BAT" ] && echo " [${BAT}%]" || echo "")
 
     if [ "$CONN" = "yes" ]; then
-        MENU+="\n✔  ${name}${BAT_STR}  (${mac})"
+        MENU+="\n✅  ${name}${BAT_STR}  (${mac})"
     elif [ "$PAIRED" = "yes" ]; then
-        MENU+="\n★  ${name}  (${mac})"
+        MENU+="\n⭐  ${name}  (${mac})"
     else
-        MENU+="\n  ${name}  (${mac})"
+        MENU+="\n🔍  ${name}  (${mac})"
     fi
 done < <(timeout 2 bluetoothctl devices 2>/dev/null)
 
@@ -68,7 +68,7 @@ case "$CHOICE" in
         NAME=$(echo "$CHOICE" | sed -E 's/^[^ ]+  //; s/  \[[0-9]+%\]//; s/  \(([0-9A-F]{2}:){5}[0-9A-F]{2}\)$//')
         [ -z "$MAC" ] && exit 0
 
-        if [[ "$CHOICE" == ✔* ]]; then
+        if [[ "$CHOICE" == ✅* ]]; then
             bluetoothctl disconnect "$MAC" && notify-send "Obsidian Bluetooth" "Disconnected $NAME"
         else
             notify-send "Obsidian Bluetooth" "Connecting to $NAME..."
@@ -77,3 +77,5 @@ case "$CHOICE" in
         fi
         ;;
 esac
+
+

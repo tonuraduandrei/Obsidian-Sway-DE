@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 36,
+    "height": 38,
     "margin-top": 6,
     "margin-left": 10,
     "margin-right": 10,
@@ -13,7 +13,7 @@
         "custom/media"
     ],
     "modules-center": [
-        "clock",
+        "custom/clock",
         "custom/weather"
     ],
     "modules-right": [
@@ -26,7 +26,7 @@
         "custom/power"
     ],
     "custom/settings": {
-        "format": "◈",
+        "format": "🎛️",
         "tooltip-format": "Obsidian DE\nLeft-click: Control Center | Right-click: Welcome Hub",
         "on-click": "swaync-client -t -sw",
         "on-click-right": "bash -c 'python3 $HOME/.config/welcome/welcome.py'"
@@ -37,18 +37,19 @@
         "format": "{name}"
     },
     "custom/media": {
-        "exec": "playerctl metadata --format '{{ status }} {{ title }}' 2>/dev/null | sed 's/^Playing/\u25b6/; s/^Paused/\u23f8/' | cut -c1-34",
+        "exec": "playerctl metadata --format '{{ status }} {{ title }}' 2>/dev/null | sed 's/^Playing/▶️/; s/^Paused/⏸️/' | cut -c1-34",
         "interval": 2,
         "on-click": "playerctl play-pause",
         "on-click-right": "pavucontrol",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     },
-    "clock": {
-        "format": "   {:%a %d %b  %H:%M}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    "custom/clock": {
+        "exec": "~/.config/waybar/scripts/clock-widget.py",
+        "return-type": "json",
+        "interval": 1
     },
-        "custom/weather": {
+    "custom/weather": {
         "exec": "~/.config/waybar/scripts/weather.sh",
         "return-type": "json",
         "interval": 1800,
@@ -66,35 +67,34 @@
         "spacing": 8
     },
     "network": {
-        "format-wifi": "\uf1eb {essid}",
-        "format-ethernet": "   Wired",
-        "format-disconnected": "\u26a0 Offline",
+        "format-wifi": "📶 {essid}",
+        "format-ethernet": "🌐 Wired",
+        "format-disconnected": "⚠️ Offline",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr} ({signalStrength}%)\nLeft-click: Wi-Fi Menu | Right-click: Bluetooth Menu",
         "on-click": "bash -c '$HOME/.config/rofi/scripts/wifi.sh'",
         "on-click-right": "bash -c '$HOME/.config/rofi/scripts/bluetooth.sh'"
     },
     "pulseaudio": {
         "format": "{icon} {volume}%",
-        "format-muted": "\ud83d\udd07 Mute",
+        "format-muted": "🔇 Mute",
         "format-icons": {
             "default": [
-                "\ud83d\udd08",
-                "\ud83d\udd09",
-                "\ud83d\udd0a"
+                "🔈",
+                "🔉",
+                "🔊"
             ]
         },
         "on-click": "pavucontrol",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     },
-    "custom/battery": {
+        "custom/battery": {
         "exec": "~/.config/waybar/scripts/battery.sh",
         "return-type": "json",
         "interval": 5,
-        "on-click": "swaync-client -t -sw",
         "on-click-right": "~/.config/waybar/scripts/bat-limit.sh"
     },
     "custom/help": {
-        "format": "?",
+        "format": "❓",
         "tooltip-format": "Live Keybindings Cheatsheet (Super + ?)",
         "on-click": "~/.config/rofi/scripts/keybinds.py"
     },
@@ -105,3 +105,4 @@
         "on-click": "~/.config/rofi/scripts/powermenu.sh"
     }
 }
+

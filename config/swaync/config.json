@@ -50,37 +50,37 @@
       "image-radius": 10
     },
     "volume": {
-      "label": "\uf028",
+      "label": "🔊",
       "show-per-app": false
     },
     "backlight": {
-      "label": "\u2600",
+      "label": "☀️",
       "device": "intel_backlight"
     },
     "buttons-grid": {
       "actions": [
         {
-          "label": "\uf1eb  Wi-Fi",
+          "label": "📶  Wi-Fi",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/wifi.sh"
         },
         {
-          "label": "\uf294  Bluetooth",
+          "label": "🦷  Bluetooth",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/bluetooth.sh"
         },
         {
-          "label": "    Displays",
+          "label": "🖥️  Displays",
           "command": "swaync-client -cp && sleep 0.1 && nwg-displays"
         },
         {
-          "label": "\uf030  Capture",
+          "label": "📸  Capture",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/sway/scripts/screenshot.sh region"
         },
         {
-          "label": "    Maintain",
+          "label": "🛠️  Maintain",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/maintenance.sh"
         },
         {
-          "label": "\u23fb  Power",
+          "label": "🔌  Power",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/powermenu.sh"
         }
       ]

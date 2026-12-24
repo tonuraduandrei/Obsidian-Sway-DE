@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 export SUDO_ASKPASS="$HOME/.config/rofi/scripts/sudo.sh"
 
-CHOICE=$(printf "    Update & Clean All\n  Deep Clean (Caches, Logs & Trash)" | \
+CHOICE=$(printf "🚀  Update & Clean All\n🧹  Deep Clean (Caches, Logs & Trash)" | \
   rofi -dmenu -i -p "Maintenance" -theme-str 'window {width: 420px;} listview {lines: 2;}')
 
 case "$CHOICE" in
@@ -17,7 +17,7 @@ case "$CHOICE" in
       fi
       command -v flatpak >/dev/null && flatpak update -y
       command -v pipx >/dev/null && pipx upgrade-all
-      echo -e "\n\033[1;32m✔ All tasks complete! Press Enter to close...\033[0m"
+      echo -e "\n\033[1;32m✅ All tasks complete! Press Enter to close...\033[0m"
       read -r
     '
     ;;
@@ -35,3 +35,4 @@ case "$CHOICE" in
     fi
     ;;
 esac
+
