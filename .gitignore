@@ -1,2 +1,12 @@
 *.bak
 *.backup
+
+# Python bytecode & runtime state
+__pycache__/
+*.py[cod]
+config/welcome/.show_on_startup
+config/sway/outputs
+config/sway/workspaces
+config/gtklock/.current_theme
+*.log
+*.tmp
