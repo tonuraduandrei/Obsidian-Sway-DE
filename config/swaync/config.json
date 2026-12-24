@@ -50,40 +50,47 @@
       "image-radius": 10
     },
     "volume": {
-      "label": "🔊",
+      "label": "\ud83d\udd0a",
       "show-per-app": false
     },
     "backlight": {
-      "label": "☀️",
+      "label": "\u2600\ufe0f",
       "device": "intel_backlight"
     },
     "buttons-grid": {
       "actions": [
         {
-          "label": "📶  Wi-Fi",
+          "label": "\ud83d\udcf6  Wi-Fi",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/wifi.sh"
         },
         {
-          "label": "🦷  Bluetooth",
+          "label": "\ud83e\uddb7  Bluetooth",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/bluetooth.sh"
         },
         {
-          "label": "🖥️  Displays",
+          "label": "\ud83d\udda5\ufe0f  Displays",
           "command": "swaync-client -cp && sleep 0.1 && nwg-displays"
         },
         {
-          "label": "📸  Capture",
+          "label": "\ud83d\udcf8  Capture",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/sway/scripts/screenshot.sh region"
         },
         {
-          "label": "🛠️  Maintain",
+          "label": "\ud83d\udee0\ufe0f  Maintain",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/maintenance.sh"
         },
         {
-          "label": "🔌  Power",
+          "label": "\ud83d\udd0c  Power",
           "command": "swaync-client -cp && sleep 0.1 && ~/.config/rofi/scripts/powermenu.sh"
         }
       ]
+    }
+  },
+  "notification-visibility": {
+    "hide-obsidian-osd": {
+      "state": "transient",
+      "app-name": "notify-send",
+      "summary": ".*(Volume:|Brightness:).*"
     }
   }
 }
