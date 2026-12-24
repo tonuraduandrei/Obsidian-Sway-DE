@@ -25,4 +25,4 @@
 - **nwg-displays** & **lxappearance** — Graphical monitor layout and GTK theme configuration
 - **network-manager** (`nmcli`) & **bluez** (`bluetoothctl`) — CLI backends for the Rofi Wi-Fi and Bluetooth popups
 - **python3**, **python3-gi**, **python3-pil**, **gir1.2-webkit2-4.1** — Runtime for the First-Boot Welcome Hub, keybindings parser, grid snapping, and wallpaper preview generator
-- **fonts-jetbrains-mono** & **fonts-font-awesome** — UI and status bar iconography
+- **fonts-jetbrains-mono**, **fonts-font-awesome**, & **fonts-noto-color-emoji** — UI, status bar iconography, and color emoji rendering
