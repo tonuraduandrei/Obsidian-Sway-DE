@@ -316,7 +316,7 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
             sudo systemctl disable "$dm" 2>/dev/null || true
         fi
     done
-    sudo systemctl enable sddm.service 2>/dev/null || true
+    sudo systemctl enable -f sddm.service 2>/dev/null || true
     sudo systemctl set-default graphical.target 2>/dev/null || true
 
     PIXIE_TMP=$(mktemp -d)
