@@ -3,19 +3,24 @@ set -e
 
 REMOVE_SWAYFX=false
 REMOVE_GTKLOCK=false
+REMOVE_SDDM_PIXIE=false
 
 for arg in "$@"; do
     case "$arg" in
         --remove-swayfx)  REMOVE_SWAYFX=true ;;
+        --remove-sddm-pixie) REMOVE_SDDM_PIXIE=true ;;
         --all)
             REMOVE_GTKLOCK=true
             REMOVE_SWAYFX=true
+            REMOVE_SDDM_PIXIE=true
             ;;
         --remove-gtklock) REMOVE_GTKLOCK=true ;;
         --help|-h)
             echo "Usage: ./uninstall.sh [OPTIONS]"
             echo "  --remove-swayfx   Remove SwayFX & SceneFX packages or compiled binaries"
-            echo "  --remove-gtklock  Remove gtklock & modules (packages or compiled binaries)"
+            echo "  --remove-gtklock     Remove gtklock & modules (packages or compiled binaries)"
+            echo "  --remove-sddm-pixie  Remove Pixie SDDM theme & restore previous display manager"
+            echo "  --all                Full cleanup (SwayFX + gtklock + SDDM Pixie)"
             exit 0
             ;;
     esac
@@ -121,6 +126,21 @@ if [ "$REMOVE_SWAYFX" = true ]; then
                /usr/local/lib/libscenefx*
     sudo rm -rf /usr/local/etc/sway /usr/local/include/scenefx /usr/local/share/wayland-sessions/sway.desktop
     sudo ldconfig
+fi
+
+
+if [ "$REMOVE_SDDM_PIXIE" = true ]; then
+    echo -e "\033[1;33mRemoving Pixie SDDM theme...\033[0m"
+    sudo rm -f /etc/sddm.conf.d/10-pixie.conf /etc/sddm.conf.d/20-disable-vkeyboard.conf "/usr/share/sddm/faces/$USER.face.icon"
+    sudo rm -rf /usr/share/sddm/themes/pixie
+    for dm in lightdm gdm gdm3 lxdm; do
+        if systemctl list-unit-files "${dm}.service" >/dev/null 2>&1; then
+            sudo systemctl disable sddm.service 2>/dev/null || true
+            sudo systemctl enable "${dm}.service" 2>/dev/null || true
+            echo "  Switched display manager back to $dm"
+            break
+        fi
+    done
 fi
 
 echo -e "\033[1;32m======================================================\033[0m"
