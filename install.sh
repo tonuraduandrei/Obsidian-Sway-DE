@@ -12,11 +12,13 @@ for arg in "$@"; do
         --skip-swayfx-build) SKIP_BUILD=true ;;
         --with-gtklock)      WITH_GTKLOCK=true ;;
         --with-sddm-pixie)   WITH_SDDM_PIXIE=true ;;
+        --all)               WITH_GTKLOCK=true; WITH_SDDM_PIXIE=true ;;
         --help|-h)
             echo "Usage: ./install.sh [OPTIONS]"
             echo "  --skip-swayfx-build   Skip installing/compiling SwayFX"
             echo "  --with-gtklock        Install/build gtklock & its modules"
             echo "  --with-sddm-pixie     Install SDDM + Pixie login theme"
+            echo "  --all                 Install everything (SwayFX + gtklock + SDDM Pixie)"
             exit 0
             ;;
     esac

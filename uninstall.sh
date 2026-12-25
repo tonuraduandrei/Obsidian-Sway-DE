@@ -7,6 +7,10 @@ REMOVE_GTKLOCK=false
 for arg in "$@"; do
     case "$arg" in
         --remove-swayfx)  REMOVE_SWAYFX=true ;;
+        --all)
+            REMOVE_GTKLOCK=true
+            REMOVE_SWAYFX=true
+            ;;
         --remove-gtklock) REMOVE_GTKLOCK=true ;;
         --help|-h)
             echo "Usage: ./uninstall.sh [OPTIONS]"
