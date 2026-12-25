@@ -116,7 +116,7 @@ build_gtklock_from_source() {
     echo -e "\033[1;36mBuilding gtklock & modules from source...\033[0m"
     TMP_GTK="$(mktemp -d)"
     for repo in gtklock gtklock-userinfo-module gtklock-powerbar-module gtklock-playerctl-module; do
-        git clone --depth 1 "https://github.com{repo}.git" "$TMP_GTK/$repo"
+        git clone --depth 1 "https://github.com/ErikReider/${repo}.git" "$TMP_GTK/$repo"
         meson setup "$TMP_GTK/$repo/build" "$TMP_GTK/$repo"
         ninja -C "$TMP_GTK/$repo/build"
         sudo ninja -C "$TMP_GTK/$repo/build" install
@@ -171,10 +171,10 @@ build_swayfx_from_source() {
     fi
 
     TMP_BUILD="$(mktemp -d)"
-    git clone --depth 1 --branch 0.6.2 https://github.com "$TMP_BUILD/swayfx"
+    git clone --depth 1 --branch 0.6.2 https://github.com/WillPower3309/swayfx.git "$TMP_BUILD/swayfx"
     mkdir -p "$TMP_BUILD/swayfx/subprojects"
-    git clone --depth 1 --branch 0.5 https://github.com "$TMP_BUILD/swayfx/subprojects/scenefx"
-    git clone --depth 1 --branch 0.20.2 https://freedesktop.org "$TMP_BUILD/swayfx/subprojects/wlroots"
+    git clone --depth 1 --branch 0.5 https://github.com/wlrfx/scenefx.git "$TMP_BUILD/swayfx/subprojects/scenefx"
+    git clone --depth 1 --branch 0.20.2 https://gitlab.freedesktop.org/wlroots/wlroots.git "$TMP_BUILD/swayfx/subprojects/wlroots"
 
     meson setup "$TMP_BUILD/swayfx/build" "$TMP_BUILD/swayfx" -Dwerror=false
     ninja -C "$TMP_BUILD/swayfx/build"
