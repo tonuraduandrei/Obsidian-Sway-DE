@@ -335,6 +335,9 @@ if [ "$WITH_SDDM_PIXIE" = true ]; then
         if [ -f "$HOME/.config/sway/obsidian-default.png" ] && [ -f /usr/share/sddm/themes/pixie/theme.conf ]; then
             sudo cp "$HOME/.config/sway/obsidian-default.png" /usr/share/sddm/themes/pixie/assets/obsidian-wallpaper.png 2>/dev/null || true
             sudo sed -i 's|^Background=.*|Background="assets/obsidian-wallpaper.png"|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^accentColor=.*|accentColor=#9D4EDD|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^backgroundColor=.*|backgroundColor=#080510|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+            sudo sed -i -E 's|^textColor=.*|textColor=#F3E8FF|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
         fi
 
         sudo mkdir -p /etc/sddm.conf.d
