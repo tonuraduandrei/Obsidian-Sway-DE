@@ -27,3 +27,8 @@
 - **network-manager** (`nmcli`) & **bluez** (`bluetoothctl`) — CLI backends for the Rofi Wi-Fi and Bluetooth popups
 - **python3**, **python3-gi** (`python-gobject`), **python3-pil** (`python-pillow`), **gir1.2-webkit2-4.1** (`webkit2gtk-4.1`) — Runtime for the First-Boot Welcome Hub, keybindings parser, grid snapping, and wallpaper preview generator
 - **fonts-jetbrains-mono**, **fonts-font-awesome**, & **fonts-noto-color-emoji** — UI, status bar iconography, and color emoji rendering
+
+## Optional: SDDM + Pixie Login Theme (`--with-sddm-pixie` / `--all`)
+- **sddm** & **git** — Display manager and theme repository fetcher
+- **Qt6 QML Modules (Modern Distros):** `qml6-module-qtquick-controls`, `qml6-module-qtquick-layouts`, `qml6-module-qtquick-effects`, `qml6-module-qt5compat-graphicaleffects`, `libqt6svg6` (Debian/Ubuntu/Mint) · `qt6-svg`, `qt6-declarative`, `qt6-5compat` (Arch/Fedora)
+- **Qt5 QML Modules (Legacy LTS):** `qml-module-qtgraphicaleffects`, `qml-module-qtquick-controls2`, `libqt5svg5`
