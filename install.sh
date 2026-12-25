@@ -5,15 +5,18 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 SKIP_BUILD=false
 WITH_GTKLOCK=false
+WITH_SDDM_PIXIE=false
 
 for arg in "$@"; do
     case "$arg" in
         --skip-swayfx-build) SKIP_BUILD=true ;;
         --with-gtklock)      WITH_GTKLOCK=true ;;
+        --with-sddm-pixie)   WITH_SDDM_PIXIE=true ;;
         --help|-h)
             echo "Usage: ./install.sh [OPTIONS]"
             echo "  --skip-swayfx-build   Skip installing/compiling SwayFX"
             echo "  --with-gtklock        Install/build gtklock & its modules"
+            echo "  --with-sddm-pixie     Install SDDM + Pixie login theme"
             exit 0
             ;;
     esac
@@ -287,6 +290,72 @@ grep -q "NotShowIn=sway;" "$HOME/.config/autostart/${app}.desktop" ||
 echo "NotShowIn=sway;" >> "$HOME/.config/autostart/${app}.desktop"
 fi
 done
+
+# Optional: Install SDDM + Pixie Login Theme (--with-sddm-pixie)
+if [ "$WITH_SDDM_PIXIE" = true ]; then
+    echo -e "\033[1;36mInstalling SDDM and Pixie theme (--with-sddm-pixie)...\033[0m"
+    case "$PKG_FAMILY" in
+        apt)
+            sudo apt-get install -y sddm git
+            sudo apt-get install -y qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+                qml6-module-qtquick-effects qml6-module-qt5compat-graphicaleffects \
+                libqt6svg6 2>/dev/null || true
+            ;;
+        pacman)
+            sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-declarative qt6-5compat git
+            ;;
+        dnf)
+            sudo dnf install -y sddm qt6-qtsvg qt6-qtdeclarative qt6-qt5compat git
+            ;;
+    esac
+
+    for dm in lightdm gdm gdm3 lxdm; do
+        if systemctl is-enabled "$dm" >/dev/null 2>&1; then
+            sudo systemctl disable "$dm" 2>/dev/null || true
+        fi
+    done
+    sudo systemctl enable sddm.service 2>/dev/null || true
+    sudo systemctl set-default graphical.target 2>/dev/null || true
+
+    PIXIE_TMP=$(mktemp -d)
+    PIXIE_BRANCH="main"
+    if [ "$PKG_FAMILY" = "apt" ] && ! apt-cache show qml6-module-qtquick-controls >/dev/null 2>&1; then
+        PIXIE_BRANCH="qt5"
+        sudo apt-get install -y qml-module-qtgraphicaleffects qml-module-qtquick-controls2 libqt5svg5 2>/dev/null || true
+    fi
+
+    if git clone --depth 1 -b "$PIXIE_BRANCH" https://github.com/xCaptaiN09/pixie-sddm.git "$PIXIE_TMP/pixie-sddm"; then
+        sudo mkdir -p /usr/share/sddm/themes
+        sudo rm -rf /usr/share/sddm/themes/pixie
+        sudo cp -r "$PIXIE_TMP/pixie-sddm" /usr/share/sddm/themes/pixie
+        sudo rm -rf /usr/share/sddm/themes/pixie/.git
+
+        if [ -f "$HOME/.config/sway/obsidian-default.png" ] && [ -f /usr/share/sddm/themes/pixie/theme.conf ]; then
+            sudo cp "$HOME/.config/sway/obsidian-default.png" /usr/share/sddm/themes/pixie/assets/obsidian-wallpaper.png 2>/dev/null || true
+            sudo sed -i 's|^Background=.*|Background="assets/obsidian-wallpaper.png"|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+        fi
+
+        sudo mkdir -p /etc/sddm.conf.d
+        printf "[Theme]\nCurrent=pixie\n" | sudo tee /etc/sddm.conf.d/10-pixie.conf >/dev/null
+        printf "[General]\nInputMethod=\n" | sudo tee /etc/sddm.conf.d/20-disable-vkeyboard.conf >/dev/null
+
+        AVATAR_SRC=""
+        for candidate in "$HOME/Desktop/.face" "$HOME/.face" "$HOME/.face.icon"; do
+            [ -f "$candidate" ] && AVATAR_SRC="$candidate" && break
+        done
+        if [ -n "$AVATAR_SRC" ]; then
+            sudo mkdir -p /usr/share/sddm/faces
+            sudo cp "$AVATAR_SRC" "/usr/share/sddm/faces/$USER.face.icon"
+            sudo cp "$AVATAR_SRC" /usr/share/sddm/themes/pixie/assets/avatar.jpg && sudo chmod 644 "/usr/share/sddm/faces/$USER.face.icon" /usr/share/sddm/themes/pixie/assets/avatar.jpg
+            rm -f "$HOME/.face" "$HOME/.face.icon"
+        fi
+        echo -e "\033[1;32m✔ Pixie SDDM theme ($PIXIE_BRANCH) installed and enabled.\033[0m"
+    else
+        echo -e "\033[1;33mWarning: Failed to clone pixie-sddm. Check your network connection.\033[0m"
+    fi
+    rm -rf "$PIXIE_TMP"
+fi
+
 echo -e "\033[1;32m======================================================\033[0m"
 echo -e "\033[1;32m   ✔ Obsidian Sway DE installed successfully!         \033[0m"
 echo -e "\033[1;32m   Backup saved to: $BACKUP_DIR                       \033[0m"
