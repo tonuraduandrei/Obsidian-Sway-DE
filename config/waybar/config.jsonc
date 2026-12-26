@@ -87,12 +87,14 @@
         "on-click": "pavucontrol",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     },
-        "custom/battery": {
+            "custom/battery": {
         "exec": "~/.config/waybar/scripts/battery.sh",
         "return-type": "json",
         "interval": 5,
-        "on-click-right": "~/.config/waybar/scripts/bat-limit.sh"
+        "signal": 8,
+        "on-click-right": "~/.config/waybar/scripts/bat-limit.sh && pkill -RTMIN+8 waybar"
     },
+
     "custom/help": {
         "format": "❓",
         "tooltip-format": "Live Keybindings Cheatsheet (Super + ?)",

@@ -7,17 +7,17 @@ REMOVE_SDDM_PIXIE=false
 
 for arg in "$@"; do
     case "$arg" in
-        --remove-swayfx)  REMOVE_SWAYFX=true ;;
+        --remove-swayfx)     REMOVE_SWAYFX=true ;;
         --remove-sddm-pixie) REMOVE_SDDM_PIXIE=true ;;
+        --remove-gtklock)    REMOVE_GTKLOCK=true ;;
         --all)
             REMOVE_GTKLOCK=true
             REMOVE_SWAYFX=true
             REMOVE_SDDM_PIXIE=true
             ;;
-        --remove-gtklock) REMOVE_GTKLOCK=true ;;
         --help|-h)
             echo "Usage: ./uninstall.sh [OPTIONS]"
-            echo "  --remove-swayfx   Remove SwayFX & SceneFX packages or compiled binaries"
+            echo "  --remove-swayfx      Remove SwayFX & SceneFX packages or compiled binaries"
             echo "  --remove-gtklock     Remove gtklock & modules (packages or compiled binaries)"
             echo "  --remove-sddm-pixie  Remove Pixie SDDM theme & restore previous display manager"
             echo "  --all                Full cleanup (SwayFX + gtklock + SDDM Pixie)"
@@ -30,7 +30,7 @@ echo -e "\033[1;35m======================================================\033[0m
 echo -e "\033[1;35m   ◈ Uninstalling Obsidian Sway DE                    \033[0m"
 echo -e "\033[1;35m======================================================\033[0m"
 
-# Detect Package Manager Family for Optional Package Cleanup
+# Detect Package Manager Family (Arch, RHEL/Fedora, Debian/Ubuntu)
 DISTRO_ID="unknown"
 DISTRO_LIKE=""
 if [ -f /etc/os-release ]; then
@@ -42,16 +42,10 @@ fi
 PKG_FAMILY="unknown"
 if [[ "$DISTRO_ID" =~ ^(debian|ubuntu|linuxmint|pop|elementary|zorin|kali)$ ]] || [[ "$DISTRO_LIKE" =~ (debian|ubuntu) ]] || command -v apt-get >/dev/null 2>&1; then
     PKG_FAMILY="apt"
-elif [[ "$DISTRO_ID" =~ ^(arch|manjaro|endeavouros|garuda|cachyos|artix)$ ]] || [[ "$DISTRO_LIKE" =~ arch ]] || command -v pacman >/dev/null 2>&1; then
+elif [[ "$DISTRO_ID" =~ ^(arch|manjaro|endeavouros|garuda|cachyos)$ ]] || [[ "$DISTRO_LIKE" =~ arch ]] || command -v pacman >/dev/null 2>&1; then
     PKG_FAMILY="pacman"
 elif [[ "$DISTRO_ID" =~ ^(fedora|rhel|centos|rocky|almalinux|nobara)$ ]] || [[ "$DISTRO_LIKE" =~ (fedora|rhel) ]] || command -v dnf >/dev/null 2>&1; then
     PKG_FAMILY="dnf"
-elif [[ "$DISTRO_ID" =~ ^(opensuse|suse) ]] || [[ "$DISTRO_LIKE" =~ suse ]] || command -v zypper >/dev/null 2>&1; then
-    PKG_FAMILY="zypper"
-elif [[ "$DISTRO_ID" == "void" ]] || command -v xbps-install >/dev/null 2>&1; then
-    PKG_FAMILY="xbps"
-elif [[ "$DISTRO_ID" == "alpine" ]] || command -v apk >/dev/null 2>&1; then
-    PKG_FAMILY="apk"
 fi
 
 # 1. Remove Obsidian Sway DE Configs, Themes & Default Wallpaper
@@ -73,19 +67,29 @@ fi
 
 # 3. Restore D-Bus Notification Daemon & Autostart Files
 echo -e "\033[1;36m[3/4] Restoring D-Bus notification & autostart defaults...\033[0m"
-if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
-    systemctl --user disable --now swaync.service 2>/dev/null || true
-    systemctl --user unmask dunst.service 2>/dev/null || true
-    systemctl --user daemon-reload
-fi
+systemctl --user disable --now swaync.service 2>/dev/null || true
+systemctl --user unmask dunst.service 2>/dev/null || true
+systemctl --user daemon-reload
 
 rm -f "$HOME/.config/autostart/nemo-desktop.desktop" \
       "$HOME/.config/autostart/mintupdate.desktop" \
       "$HOME/.config/autostart/mintreport.desktop" \
       "$HOME/.config/autostart/cinnamon-screensaver.desktop"
 
-# 4. Remove Login Session Entry (and optionally SwayFX / gtklock)
-echo -e "\033[1;36m[4/4] Cleaning up login session entries...\033[0m"
+# 4. Remove System Hooks (Battery Service/Udev), Session Entry & Optional Packages
+echo -e "\033[1;36m[4/4] Cleaning up system services, udev rules & session entries...\033[0m"
+
+# Clean up Battery Charge Threshold service, udev rule, and state file (restore 100% default)
+sudo systemctl disable --now obsidian-battery-limit.service 2>/dev/null || true
+sudo rm -f /etc/systemd/system/obsidian-battery-limit.service \
+           /etc/udev/rules.d/99-obsidian-battery.rules \
+           /etc/obsidian-battery-limit
+sudo systemctl daemon-reload
+sudo udevadm control --reload-rules 2>/dev/null || true
+for f in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
+    [ -f "$f" ] && echo "100" | sudo tee "$f" >/dev/null 2>&1 || true
+done
+
 sudo rm -f /usr/share/wayland-sessions/swayfx.desktop
 
 if [ "$REMOVE_GTKLOCK" = true ]; then
@@ -102,7 +106,6 @@ if [ "$REMOVE_GTKLOCK" = true ]; then
             sudo dnf remove -y gtklock 2>/dev/null || true
             ;;
     esac
-    # Also clean up source-compiled gtklock files if present
     sudo rm -f /usr/local/bin/gtklock
     sudo rm -rf /usr/local/lib/gtklock /usr/local/lib/*/gtklock
     sudo ldconfig
@@ -119,7 +122,6 @@ if [ "$REMOVE_SWAYFX" = true ]; then
             sudo dnf copr disable -y swayfx/swayfx 2>/dev/null || true
             ;;
     esac
-    # Clean up source-compiled SwayFX & SceneFX binaries from /usr/local
     sudo rm -f /usr/local/bin/sway /usr/local/bin/swaymsg /usr/local/bin/swaynag \
                /usr/local/lib/x86_64-linux-gnu/libscenefx* \
                /usr/local/lib/aarch64-linux-gnu/libscenefx* \
@@ -127,7 +129,6 @@ if [ "$REMOVE_SWAYFX" = true ]; then
     sudo rm -rf /usr/local/etc/sway /usr/local/include/scenefx /usr/local/share/wayland-sessions/sway.desktop
     sudo ldconfig
 fi
-
 
 if [ "$REMOVE_SDDM_PIXIE" = true ]; then
     echo -e "\033[1;33mRemoving Pixie SDDM theme...\033[0m"
