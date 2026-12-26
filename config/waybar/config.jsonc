@@ -37,13 +37,16 @@
         "format": "{name}"
     },
     "custom/media": {
-        "exec": "playerctl metadata --format '{{ status }} {{ title }}' 2>/dev/null | sed 's/^Playing/▶️/; s/^Paused/⏸️/' | cut -c1-34",
-        "interval": 2,
-        "on-click": "playerctl play-pause",
-        "on-click-right": "pavucontrol",
-        "on-scroll-up": "playerctl next",
-        "on-scroll-down": "playerctl previous"
-    },
+    "exec": "python3 -c 'import subprocess, json; out = subprocess.run([\"playerctl\", \"metadata\", \"--format\", \"{{status}}|||{{title}}|||{{artist}}\"], capture_output=True, text=True).stdout.strip(); status, title, artist = (out.split(\"|||\") + [\"\", \"\", \"\"])[:3]; icon = \"▶️\" if status == \"Playing\" else (\"⏸️\" if status == \"Paused\" else \"\"); print(json.dumps({\"text\": f\"{icon} {title}\".strip(), \"tooltip\": f\"{title} — {artist}\".strip(\" —\")}) if title else \"\")'",
+    "return-type": "json",
+    "max-length": 34,
+    "tooltip": true,
+    "interval": 2,
+    "on-click": "playerctl play-pause && pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+},
     "custom/clock": {
         "exec": "~/.config/waybar/scripts/clock-widget.py",
         "return-type": "json",

@@ -19,6 +19,12 @@ set $urgent     #FF2A6D
 
 # Font
 font pango:JetBrainsMono Nerd Font 10
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-AMOLED'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+}
+
+seat seat0 xcursor_theme catppuccin-frappe-mauve-cursors 24
 
 # ==============================================================================
 # SwayFX Visual Polish (Hyprland-Style Eye Candy)
