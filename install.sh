@@ -309,17 +309,18 @@ if [ "$PKG_FAMILY" = "apt" ] && ! apt-cache show qml6-module-qtquick-controls >/
 PIXIE_BRANCH="qt5"
 sudo apt-get install -y qml-module-qtgraphicaleffects qml-module-qtquick-controls2 libqt5svg5 2>/dev/null || true
 fi
-if git clone --depth 1 -b "$PIXIE_BRANCH" github.com "$PIXIE_TMP/pixie-sddm"; then
+if git clone --depth 1 -b "$PIXIE_BRANCH" https://github.com/xCaptaiN09/pixie-sddm.git "$PIXIE_TMP/pixie-sddm"; then
 sudo mkdir -p /usr/share/sddm/themes
 sudo rm -rf /usr/share/sddm/themes/pixie
 sudo cp -r "$PIXIE_TMP/pixie-sddm" /usr/share/sddm/themes/pixie
 sudo rm -rf /usr/share/sddm/themes/pixie/.git
 if [ -f "$REPO_DIR/config/sway/obsidian-default.png" ] && [ -f /usr/share/sddm/themes/pixie/theme.conf ]; then
 sudo cp "$REPO_DIR/config/sway/obsidian-default.png" /usr/share/sddm/themes/pixie/assets/obsidian-wallpaper.png 2>/dev/null || true
-sudo sed -i -E 's|^background=.|background=assets/obsidian-wallpaper.png|I' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
-sudo sed -i -E 's|^accentColor=.|accentColor=#9D4EDD|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
-sudo sed -i -E 's|^backgroundColor=.|backgroundColor=#080510|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
-sudo sed -i -E 's|^textColor=.|textColor=#F3E8FF|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+sudo sed -i -E 's|^background=.*|background=assets/obsidian-wallpaper.png|I' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+sudo sed -i -E 's|^accentColor=.*|accentColor=#9D4EDD|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+sudo sed -i -E 's|^autoColor=.*|autoColor=false|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+sudo sed -i -E 's|^backgroundColor=.*|backgroundColor=#080510|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
+sudo sed -i -E 's|^textColor=.*|textColor=#F3E8FF|' /usr/share/sddm/themes/pixie/theme.conf 2>/dev/null || true
 fi
 sudo mkdir -p /etc/sddm.conf.d
 printf "[Theme]\nCurrent=pixie\n" | sudo tee /etc/sddm.conf.d/10-pixie.conf >/dev/null
