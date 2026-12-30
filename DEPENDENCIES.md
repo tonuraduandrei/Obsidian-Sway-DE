@@ -25,9 +25,10 @@
 - **brightnessctl**, **pavucontrol**, **playerctl** — Backlight, audio, and MPRIS media controls
 - **nwg-displays** & **lxappearance** — Graphical monitor layout and GTK theme configuration
 - **network-manager** (`nmcli`) & **bluez** (`bluetoothctl`) — CLI backends for the Rofi Wi-Fi and Bluetooth popups
-- **python3**, **python3-gi** (`python-gobject`), **python3-pil** (`python-pillow`), **gir1.2-webkit2-4.1** (`webkit2gtk-4.1`) — Runtime for the First-Boot Welcome Hub, keybindings parser, grid snapping, and wallpaper preview generator
+- **python3**, **python3-gi** (`python-gobject`), **python3-cairo** (`python-cairo`), **python3-pil** (`python-pillow`), **gir1.2-gtklayershell-0.1** (`gtk-layer-shell`), **gir1.2-webkit2-4.1** (`webkit2gtk-4.1`) — Runtime for the standalone MPRIS media popup, First-Boot Welcome Hub, keybindings parser, grid snapping, and wallpaper preview generator
 - **fonts-jetbrains-mono**, **fonts-font-awesome**, & **fonts-noto-color-emoji** — UI, status bar iconography, and color emoji rendering
 - **udev & systemd** *(built-in)* — Used by `99-obsidian-battery.rules` and `obsidian-battery-limit.service` to enable passwordless 80%/100% battery charge threshold toggling and boot/suspend persistence (requires laptop kernel support for `/sys/class/power_supply/BAT*/charge_control_end_threshold`)
+- **python3**, **python3-gi** (`python-gobject`), **python3-cairo** (`python-cairo`), **python3-pil** (`python-pillow`), **gir1.2-gtklayershell-0.1** (`gtk-layer-shell`), **gir1.2-webkit2-4.1** (`webkit2gtk-4.1`) — Runtime for the standalone MPRIS media popup, First-Boot Welcome Hub, keybindings parser, grid snapping, and wallpaper preview generator
 
 ## Optional: SDDM + Pixie Login Theme (`--with-sddm-pixie` / `--all`)
 - **sddm** & **git** — Display manager and theme repository fetcher
