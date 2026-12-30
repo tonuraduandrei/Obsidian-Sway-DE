@@ -24,6 +24,7 @@ A Wayland successor to [obsidian-i3-de](https://github.com/tonuraduandrei/obsidi
 * **Onboarding & Styling:** Includes a Python WebKit2 First-Boot Welcome hub (`welcome.py`), matching `swaync` notifications, `kitty` terminal config, and the `Adwaita-AMOLED` GTK theme.
 * **Weather Integration:** Works out of the box via `wttr.in` (`curl`), with optional [`linecast`](https://github.com/ashuttl/linecast) support (`pipx install linecast && linecast icons emoji`) for rich tooltips and an interactive terminal forecast on click.
 * **System Monitor (`Ctrl+Shift+Escape`):** Launches `btm` (bottom) if available, falling back automatically to `btop`.
+* **Standalone MPRIS Media Popup (`media-popup.py` / `media-pill.sh`):** Compact 35-character Waybar pill with rich multi-line hover tooltips (full title, artist, album, and player status) that opens a floating `gtk-layer-shell` media card on **left-click**—featuring rounded album art, a center-cropped blurred backdrop, playback controls, and an interactive drag-to-seek progress scrubber.
 
 ## Installation
 > **Wayland Edition (SwayFX)** • Prefer X11? Check out my i3-wm desktop environment at **[tonuraduandrei/obsidian-i3-de](https://github.com/tonuraduandrei/obsidian-i3-de)**
