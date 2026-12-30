@@ -36,17 +36,16 @@
         "all-outputs": true,
         "format": "{name}"
     },
-    "custom/media": {
-    "exec": "python3 -c 'import subprocess, json; out = subprocess.run([\"playerctl\", \"metadata\", \"--format\", \"{{status}}|||{{title}}|||{{artist}}\"], capture_output=True, text=True).stdout.strip(); status, title, artist = (out.split(\"|||\") + [\"\", \"\", \"\"])[:3]; icon = \"▶️\" if status == \"Playing\" else (\"⏸️\" if status == \"Paused\" else \"\"); print(json.dumps({\"text\": f\"{icon} {title}\".strip(), \"tooltip\": f\"{title} — {artist}\".strip(\" —\")}) if title else \"\")'",
-    "return-type": "json",
-    "max-length": 34,
-    "tooltip": true,
-    "interval": 2,
-    "on-click": "playerctl play-pause && pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "on-click-right": "pavucontrol",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous"
-},
+         "custom/media": {
+        "exec": "~/.config/waybar/scripts/media-pill.sh",
+        "return-type": "json",
+        "interval": 2,
+        "on-click": "~/.config/sway/scripts/media-popup.py",
+        "on-click-middle": "playerctl play-pause",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
     "custom/clock": {
         "exec": "~/.config/waybar/scripts/clock-widget.py",
         "return-type": "json",
@@ -90,14 +89,13 @@
         "on-click": "pavucontrol",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     },
-            "custom/battery": {
-        "exec": "~/.config/waybar/scripts/battery.sh",
-        "return-type": "json",
-        "interval": 5,
-        "signal": 8,
-        "on-click-right": "~/.config/waybar/scripts/bat-limit.sh && pkill -RTMIN+8 waybar"
-    },
-
+       "custom/battery": {
+    "exec": "~/.config/waybar/scripts/battery.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 8,
+    "on-click-right": "~/.config/waybar/scripts/bat-limit.sh"
+},
     "custom/help": {
         "format": "❓",
         "tooltip-format": "Live Keybindings Cheatsheet (Super + ?)",

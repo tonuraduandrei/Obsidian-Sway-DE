@@ -55,7 +55,7 @@ case "$PKG_FAMILY" in
     apt)
         sudo apt-get update
         sudo apt-get install -y \
-            git curl python3 python3-gi python3-pil gir1.2-webkit2-4.1 \
+            git curl python3 python3-gi python3-cairo python3-pil gir1.2-gtklayershell-0.1 gir1.2-webkit2-4.1 \
             waybar rofi sway-notification-center cliphist wl-clipboard \
             grim slurp wf-recorder swaybg swayidle swaylock \
             kitty nemo btop brightnessctl pavucontrol playerctl \
@@ -64,7 +64,7 @@ case "$PKG_FAMILY" in
         ;;
     pacman)
         sudo pacman -S --needed --noconfirm \
-            git curl python python-gobject python-pillow webkit2gtk-4.1 \
+            git curl python python-gobject python-cairo gtk-layer-shell python-pillow webkit2gtk-4.1 \
             waybar rofi-wayland swaync cliphist wl-clipboard \
             grim slurp wf-recorder swaybg swayidle swaylock \
             kitty nemo btop brightnessctl pavucontrol playerctl \
@@ -73,7 +73,7 @@ case "$PKG_FAMILY" in
         ;;
     dnf)
         sudo dnf install -y \
-            git curl python3 python3-gobject python3-pillow webkit2gtk4.1 \
+            git curl python3 python3-gobject python3-cairo gtk-layer-shell python3-pillow webkit2gtk4.1 \
             waybar rofi-wayland SwayNotificationCenter cliphist wl-clipboard \
             grim slurp wf-recorder swaybg swayidle swaylock \
             kitty nemo btop brightnessctl pavucontrol playerctl \
