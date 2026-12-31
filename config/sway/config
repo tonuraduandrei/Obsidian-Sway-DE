@@ -94,12 +94,8 @@ exec_always sh -c 'pkill -x swaync 2>/dev/null || true; exec swaync'
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec_always ~/.config/sway/scripts/restore-wallpaper.sh
-exec ~/.config/welcome/welcome.py
-
-bar {
-    swaybar_command waybar
-}
-
+exec ~/.config/welcome/welcome.py --autostart
+exec_always sh -c 'pkill -x waybar 2>/dev/null || true; exec waybar'
 # ==============================================================================
 # Essential Keybindings (Matching Obsidian i3 DE)
 # ==============================================================================
@@ -109,7 +105,6 @@ bindsym Ctrl+Alt+t exec $term
 bindsym $mod+r exec $menu
 bindsym $mod+e exec nemo
 bindsym Ctrl+Shift+Escape exec $term -e sh -c 'command -v btm >/dev/null 2>&1 && exec btm || exec btop'
-
 # Notification Control Center Toggle
 bindsym $mod+n exec swaync-client -t -sw
 
@@ -188,6 +183,7 @@ for_window [app_id="lxappearance"] floating enable
 for_window [app_id="floating-maint"] floating enable, resize set 920 600
 for_window [app_id="floating-weather"] floating enable, resize set 1050 680
 for_window [app_id="gsimplecal"] floating enable, border pixel 1, move position 820 50
+for_window [app_id="guvcview"] floating enable
 
 # Include modular configs if added later
 include ~/.config/sway/config.d/*
@@ -224,7 +220,7 @@ bindsym $mod+Shift+b exec ~/.config/rofi/scripts/bluetooth.sh
 
 # Lockscreen Theme Explorer (Super + Alt + L) & Media Keys
 bindsym $mod+Mod1+l exec ~/.config/rofi/scripts/lock-theme.sh
-bindsym XF86Mail exec xdg-open mailto:
+bindsym XF86Mail exec swaymsg '[app_id="org.mozilla.Thunderbird"] focus' || thunderbird
 bindsym XF86Favorites exec nemo
 
 # Auto-lock after 10 minutes (600s) of inactivity & DPMS off at 15m (900s)
@@ -237,3 +233,10 @@ exec_always sh -c 'pkill -x swayidle 2>/dev/null || true; exec swayidle -w \
 # Prevent auto-lock & screen power-off while any window is fullscreen
 for_window [app_id=".*"] inhibit_idle fullscreen
 
+
+# Code::Blocks-style floating runner
+for_window [app_id="kitty-runner"] {
+    floating enable
+    resize set 850 500
+    move position center
+}
